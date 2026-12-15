@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>My Website</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #eee;
+    color: #444;
+}
+
+header {
+    background: white;
+    padding: 20px;
+}
+
+.logo {
+    color: #20bcd4;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    gap: 5px;
+    margin-top: 15px;
+}
+
+nav button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    cursor: pointer;
+    background: #ddd;
+}
+
+nav button:hover,
+nav button.active {
+    background: #20bcd4;
+    color: white;
+}
+
+main {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 15px;
+}
+
+.hero {
+    background: #ccc;
+    padding: 35px;
+    text-align: center;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    text-align: center;
+}
+
+.card button {
+    background: #20bcd4;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+}
+
+#info {
+    text-align: center;
+    padding: 20px;
+    background: white;
+    margin-top: 15px;
+}
+
+@media(max-width:600px) {
+    .grid { grid-template-columns: 1fr; }
+    nav { flex-wrap: wrap; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">□ WHITESQUARE</div>
+
+    <nav>
+        <button class="active" onclick="changePage('Главная', this)">Главная</button>
+        <button onclick="changePage('О нас', this)">О нас</button>
+        <button onclick="changePage('Услуги', this)">Услуги</button>
+        <button onclick="changePage('Контакты', this)">Контакты</button>
+    </nav>
+</header>
+
+<main>
+
+    <section class="hero">
+        <h1 id="title">Добро пожаловать!</h1>
+        <p>Современный и интерактивный сайт</p>
+    </section>
+
+    <section class="grid">
+        <div class="card">
+            <h3>Дизайн</h3>
+            <p>Красивые современные сайты.</p>
+            <button onclick="showInfo('Мы создаём дизайн сайтов!')">Подробнее</button>
+        </div>
+
+        <div class="card">
+            <h3>Разработка</h3>
+            <p>Создание веб-страниц.</p>
+            <button onclick="showInfo('Мы разрабатываем сайты!')">Подробнее</button>
+        </div>
+
+        <div class="card">
+            <h3>Поддержка</h3>
+            <p>Помощь нашим клиентам.</p>
+            <button onclick="showInfo('Мы всегда готовы помочь!')">Подробнее</button>
+        </div>
+    </section>
+
+    <div id="info">
+        Нажми на любую кнопку «Подробнее»!
+    </div>
+
+</main>
+
+<script>
+function changePage(name, button) {
+    document.getElementById("title").innerText = name;
+
+    document.querySelectorAll("nav button").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+}
+
+function showInfo(message) {
+    document.getElementById("info").innerText = message;
+}
+</script>
+
+</body>
+</html>
